@@ -1,0 +1,15 @@
+#!name=高德地图去开屏广告（零脚本纯规则版）
+#!desc=仅去除高德地图开屏广告，不依赖任何外部 JS 脚本
+
+[Rule]
+# > 仅拦截高德地图的 AMDC 调度请求，不影响淘宝等其他阿里系 App
+AND,((DOMAIN,amdc.m.taobao.com),(USER-AGENT,*AMap*)),REJECT
+
+[Map Local]
+# > 高德地图_开屏请求
+^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen data-type=text data="" status-code=200
+# > 高德地图_开屏广告
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com
